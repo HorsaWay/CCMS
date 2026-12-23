@@ -15,13 +15,16 @@ codeunit 62018 "D4P BC Capacity Helper"
         ProcessingMsg: Label 'Retrieving capacity information...\\Please wait.';
         SuccessMsg: Label 'Capacity information retrieved successfully.';
     begin
-        ProgressDialog.Open(ProcessingMsg);
+        if GuiAllowed then
+            ProgressDialog.Open(ProcessingMsg);
 
         // Get quotas and storage for all environments
         GetQuotasAndStorage(CustomerNo, TenantID);
 
-        ProgressDialog.Close();
-        Message(SuccessMsg);
+        if GuiAllowed then begin
+            ProgressDialog.Close();
+            Message(SuccessMsg);
+        end;
     end;
 
     local procedure GetQuotasAndStorage(CustomerNo: Code[20]; TenantID: Guid)

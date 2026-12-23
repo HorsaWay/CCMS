@@ -33,7 +33,7 @@ codeunit 62036 D4PBCAdminAPIClient
     begin
         if not IsInitialized then
             Error(NotInitializedErr);
-
+        RestClient.SetTimeOut(200000);
         HttpResponseMessage := RestClient.Get(Endpoint);
         Success := HttpResponseMessage.GetIsSuccessStatusCode();
         Response := GetResponseJson(HttpResponseMessage);
